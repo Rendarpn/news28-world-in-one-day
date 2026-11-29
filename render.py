@@ -28,18 +28,18 @@ H = 2048
 PAPER = (245, 241, 230)
 PAPER2 = (246, 241, 233)
 CREAM2 = (243, 237, 228)
-NAVY = (22, 40, 64)
-NAVY2 = (14, 41, 70)
+NAVY = (16, 34, 60)
+NAVY2 = (10, 36, 68)
 INK = (33, 35, 50)
-RED = (164, 42, 55)
-RED2 = (186, 27, 49)
-GOLD = (172, 140, 53)
-GOLD2 = (224, 183, 104)
-GREY = (90, 90, 82)
+RED = (178, 32, 48)
+RED2 = (198, 22, 44)
+GOLD = (186, 140, 40)
+GOLD2 = (232, 186, 92)
+GREY = (70, 70, 64)
 BORDER = (204, 202, 189)
-TEAL = (60, 94, 101)
+TEAL = (44, 88, 98)
 TAN = (241, 223, 193)
-SAGE = (143, 160, 138)
+SAGE = (126, 148, 124)
 SKY_PALE = (238, 242, 237)
 NIGHT = (18, 32, 54)
 NIGHT2 = (28, 48, 80)
@@ -49,6 +49,7 @@ F_DEJAVU_SERIF_R = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
 F_LIB_SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
 F_LIB_SERIF_B = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
 F_LIB_SERIF_I = "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf"
+F_LIB_SERIF_BI = "/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf"
 F_LIB_SANS = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 F_LIB_SANS_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 
@@ -282,24 +283,45 @@ def illo_myanmar(d, box):
     x0, y0, x1, y1 = box
     sky_gradient(d, box, (246, 241, 233), (241, 223, 193))
     # hills
-    d.polygon([(x0, y1), (x0 + 180, y0 + 60), (x0 + 380, y1)], fill=(190, 180, 150))
-    d.polygon([(x0 + 300, y1), (x0 + 520, y0 + 80), (x1, y1)], fill=(170, 160, 130))
+    d.polygon([(x0, y1), (x0 + 180, y0 + 60), (x0 + 380, y1)], fill=(198, 172, 130))
+    d.polygon([(x0 + 300, y1), (x0 + 520, y0 + 80), (x1, y1)], fill=(180, 152, 116))
+    # warm ochre ground band (figures stand on soil, not a gradient)
+    d.rectangle((x0, y1 - 26, x1, y1), fill=(216, 178, 128))
     # wedding tent
     tx0, ty0 = x0 + 220, y0 + 8
     d.polygon([(tx0, ty0 + 84), (tx0 + 150, ty0), (tx0 + 300, ty0 + 84)],
               fill=(250, 248, 240))
     d.polygon([(tx0, ty0 + 84), (tx0 + 150, ty0), (tx0 + 300, ty0 + 84)],
               outline=RED, width=3)
-    d.rectangle((tx0 + 40, ty0 + 84, tx0 + 260, y1 - 6), fill=(238, 230, 210))
+    d.rectangle((tx0 + 40, ty0 + 84, tx0 + 260, y1 - 6), fill=(232, 214, 178))
+    # hanging cloth panels at the tent opening (left RED2, right GOLD2)
+    d.rectangle((tx0 + 40, ty0 + 84, tx0 + 66, y1 - 6), fill=RED2)
+    d.rectangle((tx0 + 234, ty0 + 84, tx0 + 260, y1 - 6), fill=GOLD2)
+    # valance: 3 alternating stripes under the roof line (8px total)
+    d.rectangle((tx0 + 40, ty0 + 84, tx0 + 260, ty0 + 86), fill=RED2)
+    d.rectangle((tx0 + 40, ty0 + 87, tx0 + 260, ty0 + 89), fill=GOLD2)
+    d.rectangle((tx0 + 40, ty0 + 90, tx0 + 260, ty0 + 92), fill=RED2)
     # flags
     for fx in (x0 + 120, x0 + 620):
         d.line((fx, y0 + 16, fx, y0 + 64), fill=(90, 60, 40), width=3)
         d.polygon([(fx, y0 + 16), (fx + 34, y0 + 26), (fx, y0 + 38)], fill=RED2)
+    # bunting: 5 small flags from the left pole to the tent peak
+    for i in range(5):
+        t = 0.12 + i * 0.17
+        bx = x0 + 120 + int(t * 250)
+        by = y0 + 16 + int(t * -8)
+        d.polygon([(bx, by), (bx + 14, by + 5), (bx, by + 14)],
+                  fill=RED2 if i % 2 == 0 else GOLD2)
+    # market details on the ground band
+    d.rectangle((x0 + 150, y1 - 20, x0 + 174, y1 - 6), fill=(150, 110, 70))
+    d.rectangle((x0 + 560, y1 - 22, x0 + 582, y1 - 6), fill=RED2)
     # people
+    person(d, x0 + 230, y1 - 6, 30, NAVY, (60, 60, 60))
     person(d, x0 + 300, y1 - 6, 30, RED2, NAVY)
     person(d, x0 + 350, y1 - 6, 28, (255, 255, 255), NAVY)
     person(d, x0 + 420, y1 - 6, 30, GOLD, (60, 60, 60))
     person(d, x0 + 480, y1 - 6, 26, NAVY, (60, 60, 60))
+    person(d, x0 + 540, y1 - 6, 28, RED2, NAVY)
 
 
 def illo_kyiv(d, box):
@@ -365,22 +387,26 @@ def illo_manchester(d, box):
 
 def illo_taipei(d, box):
     x0, y0, x1, y1 = box
-    sky_gradient(d, box, (210, 228, 238), (238, 242, 237))
+    sky_gradient(d, box, (196, 222, 240), (232, 240, 238))
     cloud(d, x0 + 60, y0 + 18, 60)
-    cloud(d, x0 + 460, y0 + 30, 44)
+    cloud(d, x0 + 460, y0 + 30, 44, color=(250, 244, 228))
     # tapered tower (Taipei 101-like), tier separators + flag on top
     tx = x0 + 430
     for i in range(5):
         w = 84 - i * 10
         yy = y0 + 16 + i * 18
         d.rectangle((tx - w // 2, yy, tx + w // 2, yy + 18), fill=TEAL)
+        for dx in (-15, -3, 9):
+            d.ellipse((tx + dx, yy + 6, tx + dx + 6, yy + 12), fill=GOLD2)
         d.line((tx - w // 2, yy + 18, tx + w // 2, yy + 18),
-               fill=(30, 60, 70), width=2)
+               fill=(16, 52, 66), width=3)
     d.rectangle((tx - 6, y0 + 2, tx + 6, y0 + 16), fill=NAVY)
     d.polygon([(tx + 6, y0 + 2), (tx + 26, y0 + 7), (tx + 6, y0 + 12)],
               fill=RED2)
     # low buildings + sea
-    d.rectangle((x0, y1 - 34, x1, y1), fill=(60, 120, 140))
+    d.rectangle((x0, y1 - 34, x1, y1), fill=(56, 132, 154))
+    d.line((x0 + 10, y1 - 20, x1 - 10, y1 - 20), fill=(255, 255, 255), width=3)
+    d.line((x0 + 10, y1 - 12, x1 - 10, y1 - 12), fill=(255, 255, 255), width=3)
     for bx, bw, bh in [(20, 90, 40), (130, 70, 56), (540, 80, 44)]:
         building(d, x0 + bx, y1 - 34 - bh, bw, bh, NAVY, lit=0.4)
     # ballot box
@@ -388,6 +414,7 @@ def illo_taipei(d, box):
                 outline=NAVY, width=3)
     d.rectangle((x0 + 272, y1 - 78, x0 + 298, y1 - 66), fill=(255, 255, 255),
                 outline=NAVY, width=2)
+    d.rectangle((x0 + 278, y1 - 88, x0 + 292, y1 - 78), fill=RED2)
     person(d, x0 + 200, y1 - 34, 34, RED2, NAVY)
     person(d, x0 + 370, y1 - 34, 30, NAVY, (60, 60, 60))
 
@@ -643,7 +670,7 @@ def render(path_2048, path_1024):
     # 3. deck
     f_deck, deck_size = fit_font(
         d, "Taiwan votes · a wedding bombed in Myanmar · a quake shakes Los Angeles",
-        F_LIB_SERIF_I, 46, X1 - M)
+        F_LIB_SERIF_BI if os.path.exists(F_LIB_SERIF_BI) else F_LIB_SERIF_I, 46, X1 - M)
     deck = "Taiwan votes · a wedding bombed in Myanmar · a quake shakes Los Angeles"
     tw = d.textlength(deck, font=f_deck)
     d.text(((W - tw) / 2, 216), deck, font=f_deck, fill=RED)
